@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffett Desk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="mark">B</span><div><strong>Buffett Desk</strong><small>Value-first investing, every vehicle</small></div></div>
+    <nav id="nav">
+      <button data-view="desk" class="on">Desk</button>
+      <button data-view="advisor">Advisor</button>
+      <button data-view="playbook">Playbook</button>
+      <button data-view="calc">Calculators</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div class="tier-box"><small>Your tier</small><strong id="sideTier">-</strong><span id="sideCapital"></span></div>
+      <p class="fine">Decision support and education, not licensed financial advice. The platform never places trades.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div class="status">
+        <span class="pill" id="watchPill"><i class="dot"></i><span>Watcher</span></span>
+        <span class="muted" id="nextScan"></span>
+      </div>
+      <div class="top-actions">
+        <span class="pill warn hidden" id="demoPill">Demo data, not live</span>
+        <button class="btn" id="scanNow">Scan now</button>
+      </div>
+    </header>
+    <div class="banner hidden" id="banner"></div>
+
+    <!-- DESK -->
+    <section class="view on" id="view-desk">
+      <div class="tiles" id="pulse"></div>
+      <div class="cols">
+        <div>
+          <div class="h-row"><h2>Opportunities</h2><span class="muted" id="oppCount"></span></div>
+          <div id="opps" class="stack"></div>
+        </div>
+        <div>
+          <h2>Watcher log</h2>
+          <div id="runs" class="card log"></div>
+          <h2>Signals firing now</h2>
+          <div id="signals" class="card log"></div>
+        </div>
+      </div>
+      <h2>Watchlist</h2>
+      <div class="card table-wrap"><table id="watchTable"></table></div>
+    </section>
+
+    <!-- ADVISOR -->
+    <section class="view" id="view-advisor">
+      <div class="chat">
+        <div class="chat-log" id="chatLog">
+          <div class="empty" id="chatEmpty">
+            <h2>Talk to the core advisor</h2>
+            <p class="muted">Type or hold a conversation by voice. It knows your profile, the watcher's flags and live market data.</p>
+            <div class="chips" id="suggest"></div>
+          </div>
+        </div>
+        <form class="composer" id="composer">
+          <button type="button" class="mic" id="mic" title="Speak (Whisper)" aria-label="Record voice">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+          <textarea id="chatInput" rows="1" placeholder="Ask what to do with your money, or describe a deal to evaluate"></textarea>
+          <button class="btn primary" id="sendBtn">Send</button>
+        </form>
+        <div class="composer-foot">
+          <label><input type="checkbox" id="speak"> Read replies aloud</label>
+          <span class="muted" id="voiceStatus"></span>
+          <button class="link" id="newChat" type="button">New conversation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYBOOK -->
+    <section class="view" id="view-playbook">
+      <div class="card pad">
+        <div class="cap-row">
+          <label>Capital to deploy <input type="number" id="pbCapital" min="0" step="100"></label>
+          <div class="chips" id="tierChips"></div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="card pad" id="tierCard"></div>
+        <div class="card pad" id="unlockCard"></div>
+      </div>
+      <div class="h-row"><h2>Vehicles you can reach</h2><div class="chips" id="catChips"></div></div>
+      <div class="grid" id="vehGrid"></div>
+      <h2>The scaling ladder</h2>
+      <div class="ladder" id="ladder"></div>
+    </section>
+
+    <!-- CALCULATORS -->
+    <section class="view" id="view-calc">
+      <div class="chips" id="calcTabs"></div>
+      <div class="cols">
+        <form class="card pad form" id="calcForm"></form>
+        <div class="card pad" id="calcOut"><p class="muted">Fill in the numbers and calculate.</p></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="cols">
+        <form class="card pad form" id="profileForm"><h2>Investor profile</h2><div id="profileFields"></div><button class="btn primary">Save profile</button></form>
+        <div>
+          <form class="card pad form" id="watcherForm"><h2>Watcher</h2><div id="watcherFields"></div><button class="btn primary">Save watcher settings</button></form>
+        </div>
+      </div>
+      <div class="cols">
+        <form class="card pad form" id="secretsForm">
+          <h2>Integrations and API keys</h2>
+          <p class="muted">Keys are stored on this server only (data/secrets.json) and are never sent back to the browser.</p>
+          <div id="secretFields"></div>
+          <button class="btn primary">Save keys</button>
+        </form>
+        <div class="card pad">
+          <div class="h-row"><h2>Binance (read-only)</h2><button class="btn" id="binanceRefresh" type="button">Refresh</button></div>
+          <div id="binanceOut" class="muted">Not loaded.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="drawer hidden" id="drawer"><div class="drawer-body"><button class="close" id="drawerClose" aria-label="Close">×</button><div id="drawerContent"></div></div></div>
+<div class="toast hidden" id="toast"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

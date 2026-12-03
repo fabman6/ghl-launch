@@ -1,0 +1,21 @@
+{
+  "name": "buffett-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Buffett-method investment desk: 5-minute Haiku market watcher, analyst agent, voice advisor, dashboard.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "demo": "DEMO_MODE=1 node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}
