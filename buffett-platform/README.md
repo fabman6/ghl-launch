@@ -19,6 +19,10 @@ An investment platform that applies Warren Buffett's methodology to every place 
 
 ## Run it
 
+Easiest: double-click `start.command` (Mac) or `start.bat` (Windows). It installs what it needs, starts the server and opens the dashboard. Requires Node.js 20 or newer from nodejs.org.
+
+Or from a terminal:
+
 ```bash
 cd buffett-platform
 npm install
